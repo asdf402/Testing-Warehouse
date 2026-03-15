@@ -4,7 +4,7 @@
     {
         bool HasProduct(string product);
 
-        int CurrentStrock(string product);
+        int CurrentStock(string product);
 
         void AddStock(string product, int amount);
 

@@ -16,15 +16,17 @@ namespace Warehouse
             this.CheckProductNameNotEmpty(product);
             this.CheckAmountNotNegative(amount);
 
-            if (!this.HasProduct(product))
+            if (this.HasProduct(product))
             {
-                throw new NoSuchProductException(product);
+                this.stock[product] += amount;
             }
-
-            this.stock[product] += amount;
+            else
+            {
+                this.stock[product] = amount;
+            }
         }
 
-        public int CurrentStrock(string product)
+        public int CurrentStock(string product)
         {
             this.CheckProductNameNotEmpty(product);
 
@@ -40,7 +42,7 @@ namespace Warehouse
         {
             this.CheckProductNameNotEmpty(product);
 
-            return this.stock.TryGetValue(product, out int result);
+            return this.stock.ContainsKey(product);
         }
 
         public void TakeStock(string product, int amount)
@@ -48,13 +50,14 @@ namespace Warehouse
             this.CheckProductNameNotEmpty(product);
             this.CheckAmountNotNegative(amount);
 
-            int stockAmount = this.stock[product];
-
             if (!this.HasProduct(product))
             {
                 throw new NoSuchProductException(product);
             }
-            else if (amount > stockAmount)
+
+            int stockAmount = this.stock[product];
+
+            if (amount > stockAmount)
             {
                 throw new InsufficientStockException(product, stockAmount, amount);
             }
@@ -64,18 +67,12 @@ namespace Warehouse
 
         private void CheckProductNameNotEmpty(string product)
         {
-            if (string.IsNullOrEmpty(product))
-            {
-                throw new ArgumentOutOfRangeException("product name should not be null or empty");
-            }
+            ArgumentException.ThrowIfNullOrEmpty(product);
         }
 
         private void CheckAmountNotNegative(int amount)
         {
-            if (amount < 0)
-            {
-                throw new ArgumentOutOfRangeException("amount should not be a negative number");
-            }
+            ArgumentOutOfRangeException.ThrowIfNegative(amount);
         }
     }
 }
