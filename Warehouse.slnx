@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Warehouse/Warehouse.csproj" Id="d038a373-a259-4cba-a2e9-a0dbc826745c" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Warehouse.Tests/Warehouse.Tests.csproj" Id="57a576bf-c4e7-4c8a-a1b8-cf3eaabe6028" />
+  </Folder>
+</Solution>
