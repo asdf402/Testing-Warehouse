@@ -2,11 +2,11 @@
 
 namespace Warehouse
 {
-    public class Warehouse : IWarehouse
+    public class WarehouseService : IWarehouse
     {
         private Dictionary<string, int> stock;
 
-        public Warehouse()
+        public WarehouseService()
         {
             this.stock = new Dictionary<string, int>();
         }
