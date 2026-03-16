@@ -29,7 +29,7 @@ namespace Warehouse.Tests
         [Theory]
         [InlineData(null)]
         [InlineData("")]
-        public void AddStock_With_Invalid_Product_Throws_ArgumentException(string product)
+        public void AddStock_With_Invalid_Product_Throws_ArgumentException(string? product)
         {
             Assert.ThrowsAny<ArgumentException>(() => this.warehouse.AddStock(product, 5));
         }
@@ -64,7 +64,7 @@ namespace Warehouse.Tests
         [Theory]
         [InlineData(null)]
         [InlineData("")]
-        public void CurrentStock_With_Invalid_Product_Throws_ArgumentException(string product)
+        public void CurrentStock_With_Invalid_Product_Throws_ArgumentException(string? product)
         {
             Assert.ThrowsAny<ArgumentException>(() => this.warehouse.CurrentStock(product));
         }
@@ -90,7 +90,7 @@ namespace Warehouse.Tests
         [Theory]
         [InlineData(null)]
         [InlineData("")]
-        public void HasProduct_With_Invalid_Product_Throws_ArgumentException(string product)
+        public void HasProduct_With_Invalid_Product_Throws_ArgumentException(string? product)
         {
             Assert.ThrowsAny<ArgumentException>(() => this.warehouse.HasProduct(product));
         }
@@ -136,7 +136,7 @@ namespace Warehouse.Tests
         [Theory]
         [InlineData(null)]
         [InlineData("")]
-        public void TakeStock_With_Invalid_Product_Throws_ArgumentException(string product)
+        public void TakeStock_With_Invalid_Product_Throws_ArgumentException(string? product)
         {
             Assert.ThrowsAny<ArgumentException>(() => this.warehouse.TakeStock(product, 3));
         }
