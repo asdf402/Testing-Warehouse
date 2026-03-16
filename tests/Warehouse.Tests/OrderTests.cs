@@ -25,10 +25,8 @@ namespace Warehouse.Tests
         [Fact]
         public void Order_Constructor_With_Invalid_Amount_Throws_ArgumentException()
         {
-            Assert.ThrowsAny<ArgumentException>(() => new Order("Key", 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new Order("Key", 0));
         }
-
-
 
         [Fact]
         public void CanFulfillOrder_With_Enough_Stock_Returns_True()

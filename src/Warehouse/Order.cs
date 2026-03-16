@@ -2,7 +2,7 @@
 
 namespace Warehouse
 {
-    public class Order : IOrder
+    public class Order
     {
         private bool isFulfilled;
 
@@ -52,7 +52,7 @@ namespace Warehouse
 
         private void CheckAmountNotSmallerThenTwo(int amount)
         {
-            ArgumentOutOfRangeException.ThrowIfLessThan(amount, 1);
+            ArgumentOutOfRangeException.ThrowIfLessThan(amount, 2);
         }
 
         private void CheckForNullReference(IWarehouse warehouse)

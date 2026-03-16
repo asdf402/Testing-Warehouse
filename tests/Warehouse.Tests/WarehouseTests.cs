@@ -23,7 +23,7 @@ namespace Warehouse.Tests
         [Fact]
         public void AddStock_With_Negative_Amount_Throws_ArgumentOutOfRangeException()
         {
-            Assert.ThrowsAny<ArgumentOutOfRangeException>(() => this.warehouse.AddStock("IPhone 17 Pro Max Ultra Wide Curved With 9 Cameras", 7));
+            Assert.ThrowsAny<ArgumentOutOfRangeException>(() => this.warehouse.AddStock("IPhone 17 Pro Max Ultra Wide Curved With 9 Cameras", -3));
         }
 
         [Theory]
@@ -122,7 +122,7 @@ namespace Warehouse.Tests
         {
             this.warehouse.AddStock("Coffee", 1_000);
 
-            Assert.Throws<InsufficientStockException>(() => this.warehouse.TakeStock("Cofe", 100));
+            Assert.Throws<NoSuchProductException>(() => this.warehouse.TakeStock("Cofe", 100));
         }
 
         [Fact]
